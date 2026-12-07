@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://d3ffqp5d64vfk"]
+
+[ext_resource type="Script" uid="uid://bua3ra1slil8r" path="res://addons/virtual_joystick_DX/vjdx_core_script.gd" id="1_wtcfe"]
+[ext_resource type="Texture2D" uid="uid://kk4m4kcmocp8" path="res://icon.svg" id="2_0e48y"]
+[ext_resource type="Script" uid="uid://jndu7xgkvrf4" path="res://Scritps/Movement.gd" id="3_epypp"]
+
+[node name="Node2D" type="Node2D" unique_id=439227179]
+
+[node name="Control" type="Control" parent="." unique_id=1882382401]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VirtualJoystick" type="VirtualJoystick" parent="Control" unique_id=1270604450]
+layout_mode = 0
+offset_left = 57.0
+offset_top = 441.0
+offset_right = 219.0
+offset_bottom = 603.0
+pivot_offset = Vector2(81, 81)
+action_left = &"left"
+action_right = &"right"
+action_up = &""
+action_down = &""
+script = ExtResource("1_wtcfe")
+controller_style = 1
+"Joystick Mode" = null
+action_left = &"left"
+action_right = &"right"
+action_up = &""
+action_down = &""
+"Colors - Joystick" = null
+"Textures - Joystick" = null
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=546702980]
+position = Vector2(606, 427)
+scale = Vector2(0.59375, 0.59375)
+texture = ExtResource("2_0e48y")
+script = ExtResource("3_epypp")
