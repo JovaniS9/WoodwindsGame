@@ -1,9 +1,22 @@
 [gd_scene format=3 uid="uid://i6kunp1e7r80"]
 
+[ext_resource type="Script" uid="uid://bmiad1ey00n7y" path="res://Prefabs/player.gd" id="1_y6xdh"]
+
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_45b3x"]
 
 [node name="Player" type="Node3D" unique_id=1582862928]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+script = ExtResource("1_y6xdh")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=855675713]
 mesh = SubResource("CapsuleMesh_45b3x")
+
+[node name="Camera_Controller" type="Node3D" parent="." unique_id=1950732538]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+top_level = true
+
+[node name="Camera_Target" type="Node3D" parent="Camera_Controller" unique_id=1698552484]
+transform = Transform3D(1, 0, 0, 0, 0.9852471, 0.17113808, 0, -0.17113808, 0.9852471, 0, 2, 8)
+
+[node name="Camera3D" type="Camera3D" parent="Camera_Controller/Camera_Target" unique_id=1401764810]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, -2)
