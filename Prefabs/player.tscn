@@ -2,11 +2,17 @@
 
 [ext_resource type="Script" uid="uid://bmiad1ey00n7y" path="res://Prefabs/player.gd" id="1_y6xdh"]
 
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_45b3x"]
+radius = 0.5073242
+
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_45b3x"]
 
-[node name="Player" type="Node3D" unique_id=1582862928]
+[node name="Player" type="CharacterBody3D" unique_id=2130955975]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
 script = ExtResource("1_y6xdh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1816747793]
+shape = SubResource("CapsuleShape3D_45b3x")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=855675713]
 mesh = SubResource("CapsuleMesh_45b3x")
@@ -20,3 +26,4 @@ transform = Transform3D(1, 0, 0, 0, 0.9852471, 0.17113808, 0, -0.17113808, 0.985
 
 [node name="Camera3D" type="Camera3D" parent="Camera_Controller/Camera_Target" unique_id=1401764810]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, -2)
+current = true
