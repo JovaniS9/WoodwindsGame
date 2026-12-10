@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://kk4m4kcmocp8" path="res://icon.svg" id="8_vvauc"]
 [ext_resource type="Texture2D" uid="uid://vs6jy5vogty8" path="res://GrayboxSprites/b.webp" id="10_84wu4"]
 [ext_resource type="Script" uid="uid://bmlg01jjbcvwr" path="res://Scritps/DigUp.gd" id="11_g82eh"]
+[ext_resource type="PackedScene" uid="uid://c3yljdhv63oke" path="res://Prefabs/storm.tscn" id="12_58y3u"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_d0utm"]
 sky_top_color = Color(0.46956939, 0.6451496, 0.79048204, 1)
@@ -151,3 +152,6 @@ texture_pressed = ExtResource("8_vvauc")
 action = "up"
 script = ExtResource("11_g82eh")
 target = NodePath("../../../Player")
+
+[node name="Node3D" parent="." unique_id=1319271756 instance=ExtResource("12_58y3u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9723845, 0.4999814, -0.259907)

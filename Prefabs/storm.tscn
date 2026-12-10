@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://c3yljdhv63oke"]
+
+[ext_resource type="Script" uid="uid://bljcrsylj7lhk" path="res://Prefabs/storm.gd" id="1_wft6m"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_45b3x"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_45b3x"]
+
+[node name="Storm" type="Area3D" unique_id=1319271756]
+script = ExtResource("1_wft6m")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1300615327]
+mesh = SubResource("BoxMesh_45b3x")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1110586110]
+shape = SubResource("BoxShape3D_45b3x")
