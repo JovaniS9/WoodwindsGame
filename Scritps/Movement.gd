@@ -1,7 +1,7 @@
-extends Sprite2D
+extends Node3D
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+
+const SPEED := 5.0
 func _process(delta: float) -> void:
-	var movDir = Input.get_vector("left", "right", "up", "down");
-	print(movDir);
-	global_position += movDir.normalized() * 500 * delta;
+	var dir := Input.get_axis("left", "right")
+	global_position.x += dir * SPEED * delta

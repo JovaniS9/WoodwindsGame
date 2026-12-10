@@ -38,9 +38,18 @@ right={
 "deadzone": 0.2,
 "events": []
 }
+down={
+"deadzone": 0.2,
+"events": []
+}
+up={
+"deadzone": 0.2,
+"events": []
+}
 
 [input_devices]
 
+pointing/emulate_touch_from_mouse=true
 virtual_controller/ios/enable_controller=false
 virtual_controller/ios/enable_left_thumbstick=true
 virtual_controller/ios/enable_right_thumbstick=true

@@ -4,6 +4,13 @@
 [ext_resource type="Script" uid="uid://dyj0rf32exito" path="res://addons/unibuilder/core/ub_face.gd" id="2_d0utm"]
 [ext_resource type="Script" uid="uid://dnaqomcyqdloo" path="res://addons/unibuilder/core/ub_mesh_data.gd" id="3_hurmr"]
 [ext_resource type="PackedScene" uid="uid://i6kunp1e7r80" path="res://Prefabs/player.tscn" id="4_d0utm"]
+[ext_resource type="Script" uid="uid://bua3ra1slil8r" path="res://addons/virtual_joystick_DX/vjdx_core_script.gd" id="5_423ox"]
+[ext_resource type="Script" uid="uid://jndu7xgkvrf4" path="res://Scritps/Movement.gd" id="5_ebg4i"]
+[ext_resource type="Texture2D" uid="uid://b5vs824k54dp2" path="res://GrayboxSprites/A.png" id="6_ebg4i"]
+[ext_resource type="Script" uid="uid://ddoyqyxfh67g5" path="res://Scritps/DigDown.gd" id="7_vvauc"]
+[ext_resource type="Texture2D" uid="uid://kk4m4kcmocp8" path="res://icon.svg" id="8_vvauc"]
+[ext_resource type="Texture2D" uid="uid://vs6jy5vogty8" path="res://GrayboxSprites/b.webp" id="10_84wu4"]
+[ext_resource type="Script" uid="uid://bmlg01jjbcvwr" path="res://Scritps/DigUp.gd" id="11_g82eh"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_d0utm"]
 sky_top_color = Color(0.46956939, 0.6451496, 0.79048204, 1)
@@ -94,3 +101,53 @@ collision_mode = 1
 
 [node name="Player" parent="." unique_id=1582862928 instance=ExtResource("4_d0utm")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.061449192, 0.49998164, 0.00037956238)
+script = ExtResource("5_ebg4i")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1414909905]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=797224883]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1150.0
+offset_bottom = 645.0
+
+[node name="VirtualJoystick" type="VirtualJoystick" parent="CanvasLayer/Control" unique_id=621667564]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 0
+offset_left = 57.0
+offset_top = 441.0
+offset_right = 219.0
+offset_bottom = 603.0
+pivot_offset = Vector2(81, 81)
+mouse_filter = 2
+action_left = &"left"
+action_right = &"right"
+action_up = &""
+action_down = &""
+script = ExtResource("5_423ox")
+controller_style = 1
+"Joystick Mode" = null
+action_left = &"left"
+action_right = &"right"
+action_up = &""
+action_down = &""
+"Colors - Joystick" = null
+"Textures - Joystick" = null
+
+[node name="Down" type="TouchScreenButton" parent="CanvasLayer/Control" unique_id=1004633375 node_paths=PackedStringArray("target")]
+position = Vector2(922, 462)
+scale = Vector2(0.13999997, 0.13999997)
+texture_normal = ExtResource("6_ebg4i")
+texture_pressed = ExtResource("8_vvauc")
+action = "down"
+script = ExtResource("7_vvauc")
+target = NodePath("../../../Player")
+
+[node name="Up" type="TouchScreenButton" parent="CanvasLayer/Control" unique_id=177661894 node_paths=PackedStringArray("target")]
+position = Vector2(1036, 531)
+scale = Vector2(0.085416675, 0.085416675)
+texture_normal = ExtResource("10_84wu4")
+texture_pressed = ExtResource("8_vvauc")
+action = "up"
+script = ExtResource("11_g82eh")
+target = NodePath("../../../Player")
