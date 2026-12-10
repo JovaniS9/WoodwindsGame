@@ -8,6 +8,7 @@ const min_y := 0.5;
 
 func _process(delta: float) -> void:
 	if target and Input.is_action_pressed("up"):
+		
 		if target.global_position.y >= min_y:
 			return;	
 		var angle := deg_to_rad(angle_degrees);
