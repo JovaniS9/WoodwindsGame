@@ -1,4 +1,4 @@
 extends Node3D
 
 func _ready() -> void:
-	print("hello")
+	print("hello");

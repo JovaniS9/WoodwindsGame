@@ -1,12 +1,16 @@
 extends Node3D
 
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	print("plsssssss");
+
 
 const SPEED := 2.5
 func _process(delta: float) -> void:
 	var dir := Input.get_axis("left", "right")
 	global_position.x += dir * SPEED * delta
 	
-func _physics_process(delta):
+func _physics_process(_delta):
 	
 	#Camera handling
 	var camera_position = $Camera_Controller.position;

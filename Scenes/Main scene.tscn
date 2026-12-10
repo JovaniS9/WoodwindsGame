@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://bd1ysdai2aaad"]
 
 [ext_resource type="Script" uid="uid://cp01tx4fxrgim" path="res://addons/unibuilder/nodes/ub_mesh_instance.gd" id="1_a7fjv"]
+[ext_resource type="Script" uid="uid://cgqv5sr4c7nyd" path="res://Scenes/main_scene.gd" id="1_xpaia"]
 [ext_resource type="Script" uid="uid://dyj0rf32exito" path="res://addons/unibuilder/core/ub_face.gd" id="2_d0utm"]
 [ext_resource type="Script" uid="uid://dnaqomcyqdloo" path="res://addons/unibuilder/core/ub_mesh_data.gd" id="3_hurmr"]
 [ext_resource type="PackedScene" uid="uid://i6kunp1e7r80" path="res://Prefabs/player.tscn" id="4_d0utm"]
@@ -85,6 +86,7 @@ positions = PackedVector3Array(-2.2876892, 0, -0.9859178, 2.2876892, 0, -0.98591
 faces = Array[ExtResource("2_d0utm")]([SubResource("Resource_423ox"), SubResource("Resource_ebg4i"), SubResource("Resource_vvauc"), SubResource("Resource_84wu4"), SubResource("Resource_g82eh"), SubResource("Resource_58y3u")])
 
 [node name="Node3D" type="Node3D" unique_id=639585960]
+script = ExtResource("1_xpaia")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1052002183]
 environment = SubResource("Environment_g6c8t")
@@ -153,5 +155,5 @@ action = "up"
 script = ExtResource("11_g82eh")
 target = NodePath("../../../Player")
 
-[node name="Node3D" parent="." unique_id=1319271756 instance=ExtResource("12_58y3u")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9723845, 0.4999814, -0.259907)
+[node name="Storm" parent="." unique_id=1319271756 instance=ExtResource("12_58y3u")]
+transform = Transform3D(10, 0, 0, 0, 5, 0, 0, 0, 5, 40.48243, 3.0143971, 0)
