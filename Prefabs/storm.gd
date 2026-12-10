@@ -1,16 +1,30 @@
 extends Area3D
 
+@onready var timer: Timer = $Timer
+var timer_started = false
+var health = 1
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	print("cube ready")
 	body_entered.connect(_on_body_entered)
+	body_exited.connect(_on_body_exited)
 
-func _on_body_entered(body: Node3D) -> void:
+func _on_body_entered(body: CharacterBody3D) -> void:
 	print("Touched: ", body.name)
+	if !timer_started:
+		$Timer.start()
+		timer_started = true
+
+func _on_body_exited(body: CharacterBody3D) -> void:
+	$Timer.stop()
+	timer_started = false
+
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	if health == 0:
+		get_tree().reload_current_scene()
 
 
 @export var speed: float = 5.0
@@ -18,3 +32,9 @@ var direction: float = -1.0
 
 func _physics_process(delta: float) -> void:
 	global_position.x += direction * speed * delta
+
+
+func _on_timer_timeout() -> void:
+	print("you died")
+	health = health - 1
+	#timer_started = false
