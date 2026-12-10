@@ -3,7 +3,7 @@ extends Node3D
 
 const SPEED := 5.0
 func _process(delta: float) -> void:
-	if global_position.y == 0.5:
+	if global_position.y >= 0.4:
 		var dir := Input.get_axis("left", "right");
 		global_position.x += dir * SPEED * delta
 	
