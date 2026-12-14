@@ -30,7 +30,7 @@ func toggle_position() -> void:
 		goal_y = top_y;    
 
 	var offset_y := goal_y - target.global_position.y;
-	var offset_x := -offset_y * tan(deg_to_rad(angle_degrees));
+	var offset_x := absf(offset_y) * tan(deg_to_rad(angle_degrees));
 	var end_position := target.global_position + Vector3(offset_x, offset_y, 0.0);
 
 	tween = create_tween();

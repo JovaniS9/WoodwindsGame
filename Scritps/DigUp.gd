@@ -22,6 +22,7 @@ func move_to_top() -> void:
 	var angle := deg_to_rad(angle_degrees);
 	var dir := Vector3(-sin(angle), cos(angle), 0.0);
 
+	# distance along the angled line until Y reaches bottom_y
 	var distance := (top_y - target.global_position.y) / cos(angle);
 	var end_position := target.global_position + dir * distance;
 
