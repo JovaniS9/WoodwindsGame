@@ -13,6 +13,8 @@
 [ext_resource type="Texture2D" uid="uid://vs6jy5vogty8" path="res://GrayboxSprites/b.webp" id="10_84wu4"]
 [ext_resource type="Script" uid="uid://c4jojwkl7omsf" path="res://Scritps/DigUpDown.gd" id="11_hshwm"]
 [ext_resource type="PackedScene" uid="uid://c3yljdhv63oke" path="res://Prefabs/storm.tscn" id="12_58y3u"]
+[ext_resource type="Shader" uid="uid://r2jrt8ohjk0f" path="res://Scenes/Vignette.gdshader" id="13_hshwm"]
+[ext_resource type="Script" uid="uid://c7ccyuyxqjyi5" path="res://Scenes/color_rect.gd" id="14_hnojt"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_d0utm"]
 sky_top_color = Color(0.46956939, 0.6451496, 0.79048204, 1)
@@ -84,6 +86,18 @@ color_corners = PackedColorArray()
 script = ExtResource("3_hurmr")
 positions = PackedVector3Array(-2.2876892, 0, -0.9859178, 2.2876892, 0, -0.9859178, 2.2876892, 0, 0.9859178, -2.2876892, 0, 0.9859178, -2.2876892, 0.18828344, -0.9859178, 2.2876892, 0.18828344, -0.9859178, 2.2876892, 0.18828344, 0.9859178, -2.2876892, 0.18828344, 0.9859178)
 faces = Array[ExtResource("2_d0utm")]([SubResource("Resource_423ox"), SubResource("Resource_ebg4i"), SubResource("Resource_vvauc"), SubResource("Resource_84wu4"), SubResource("Resource_g82eh"), SubResource("Resource_58y3u")])
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_45b3x"]
+shader = ExtResource("13_hshwm")
+shader_parameter/vignette_color = Color(0.75, 0, 0.05, 1)
+shader_parameter/intensity = 0.6000000285
+shader_parameter/radius = 0.650000030875
+shader_parameter/softness = 0.44500002043898
+shader_parameter/pulse_speed = 2.922000138795
+shader_parameter/pulse_amount = 0.4800000228
+shader_parameter/distortion = 0.00400000019
+shader_parameter/desaturate = 0.5
+shader_parameter/chroma_offset = 2.0
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_hshwm"]
 lightmap_size_hint = Vector2i(170, 362)
@@ -439,6 +453,18 @@ scale = Vector2(0.08229165, 0.08229165)
 texture_normal = ExtResource("10_84wu4")
 texture_pressed = ExtResource("8_vvauc")
 action = "jump"
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/Control" unique_id=925302904]
+material = SubResource("ShaderMaterial_45b3x")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 6.2831855
+mouse_filter = 2
+script = ExtResource("14_hnojt")
 
 [node name="Storm2" parent="." unique_id=1300026544 instance=ExtResource("12_58y3u")]
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 17.014074, 2.4932775, -0.33948827)
