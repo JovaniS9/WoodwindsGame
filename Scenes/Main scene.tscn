@@ -85,6 +85,8 @@ script = ExtResource("3_hurmr")
 positions = PackedVector3Array(-2.2876892, 0, -0.9859178, 2.2876892, 0, -0.9859178, 2.2876892, 0, 0.9859178, -2.2876892, 0, 0.9859178, -2.2876892, 0.18828344, -0.9859178, 2.2876892, 0.18828344, -0.9859178, 2.2876892, 0.18828344, 0.9859178, -2.2876892, 0.18828344, 0.9859178)
 faces = Array[ExtResource("2_d0utm")]([SubResource("Resource_423ox"), SubResource("Resource_ebg4i"), SubResource("Resource_vvauc"), SubResource("Resource_84wu4"), SubResource("Resource_g82eh"), SubResource("Resource_58y3u")])
 
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hshwm"]
+
 [sub_resource type="ArrayMesh" id="ArrayMesh_hshwm"]
 lightmap_size_hint = Vector2i(170, 362)
 _surfaces = [{
@@ -382,6 +384,9 @@ transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.061449192, 0.49998164
 script = ExtResource("5_ebg4i")
 jump_velocity = 4.5
 jump_speed = 1.0
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Player" unique_id=2100497769]
+shape = SubResource("CapsuleShape3D_hshwm")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1414909905]
 

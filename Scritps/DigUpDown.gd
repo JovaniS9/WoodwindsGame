@@ -33,5 +33,10 @@ func toggle_position() -> void:
 	var offset_x := absf(offset_y) * tan(deg_to_rad(angle_degrees));
 	var end_position := target.global_position + Vector3(offset_x, offset_y, 0.0);
 
+	var going_down := goal_y == bottom_y;
+	if going_down:
+		target.set("underground", true);
+
 	tween = create_tween();
 	tween.tween_property(target, "global_position", end_position, end_position.distance_to(target.global_position) / SPEED);
+	tween.finished.connect(func(): target.set("underground", going_down));
