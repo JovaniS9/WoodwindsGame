@@ -18,6 +18,6 @@ func _process(delta: float) -> void:
 		intensity = 0.5;
 		material.set_shader_parameter("intensity", intensity)
 	
-	#if Global.PlayerHealth == 3:
+	if Global.PlayerHealth == 3:
 		intensity = 0.6;
 		material.set_shader_parameter("intensity", intensity)
