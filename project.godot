@@ -46,6 +46,10 @@ up={
 "deadzone": 0.2,
 "events": []
 }
+jump={
+"deadzone": 0.2,
+"events": []
+}
 
 [input_devices]
 

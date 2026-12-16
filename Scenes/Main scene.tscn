@@ -9,10 +9,9 @@
 [ext_resource type="Script" uid="uid://jndu7xgkvrf4" path="res://Scritps/Movement.gd" id="5_ebg4i"]
 [ext_resource type="Texture2D" uid="uid://b5vs824k54dp2" path="res://GrayboxSprites/A.png" id="6_ebg4i"]
 [ext_resource type="Script" uid="uid://cmieu0c4py65y" path="res://Scenes/progress_bar.gd" id="7_hshwm"]
-[ext_resource type="Script" uid="uid://ddoyqyxfh67g5" path="res://Scritps/DigDown.gd" id="7_vvauc"]
 [ext_resource type="Texture2D" uid="uid://kk4m4kcmocp8" path="res://icon.svg" id="8_vvauc"]
 [ext_resource type="Texture2D" uid="uid://vs6jy5vogty8" path="res://GrayboxSprites/b.webp" id="10_84wu4"]
-[ext_resource type="Script" uid="uid://bmlg01jjbcvwr" path="res://Scritps/DigUp.gd" id="11_g82eh"]
+[ext_resource type="Script" uid="uid://c4jojwkl7omsf" path="res://Scritps/DigUpDown.gd" id="11_hshwm"]
 [ext_resource type="PackedScene" uid="uid://c3yljdhv63oke" path="res://Prefabs/storm.tscn" id="12_58y3u"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_d0utm"]
@@ -381,6 +380,8 @@ collision_mode = 1
 [node name="Player" parent="." unique_id=1582862928 instance=ExtResource("4_d0utm")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.061449192, 0.49998164, 0.00037956238)
 script = ExtResource("5_ebg4i")
+jump_velocity = 4.5
+jump_speed = 1.0
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1414909905]
 
@@ -389,6 +390,7 @@ offset_right = 357.0
 offset_bottom = 48.0
 value = 1.0
 script = ExtResource("7_hshwm")
+metadata/_edit_use_anchors_ = true
 
 [node name="Control" type="Control" parent="CanvasLayer" unique_id=797224883]
 layout_mode = 3
@@ -396,6 +398,7 @@ anchor_right = 0.30900002
 anchor_bottom = 0.07300001
 offset_right = 794.032
 offset_bottom = 597.696
+metadata/_edit_use_anchors_ = true
 
 [node name="VirtualJoystick" type="VirtualJoystick" parent="CanvasLayer/Control" unique_id=621667564]
 custom_minimum_size = Vector2(160, 160)
@@ -419,24 +422,23 @@ action_up = &""
 action_down = &""
 "Colors - Joystick" = null
 "Textures - Joystick" = null
+metadata/_edit_use_anchors_ = true
 
-[node name="Down" type="TouchScreenButton" parent="CanvasLayer/Control" unique_id=1004633375 node_paths=PackedStringArray("target")]
-position = Vector2(922, 462)
+[node name="Dig" type="TouchScreenButton" parent="CanvasLayer/Control" unique_id=1004633375 node_paths=PackedStringArray("target")]
+position = Vector2(928.00006, 459)
 scale = Vector2(0.13999997, 0.13999997)
 texture_normal = ExtResource("6_ebg4i")
 texture_pressed = ExtResource("8_vvauc")
 action = "down"
-script = ExtResource("7_vvauc")
+script = ExtResource("11_hshwm")
 target = NodePath("../../../Player")
 
-[node name="Up" type="TouchScreenButton" parent="CanvasLayer/Control" unique_id=177661894 node_paths=PackedStringArray("target")]
-position = Vector2(1036, 531)
-scale = Vector2(0.085416675, 0.085416675)
+[node name="Jump" type="TouchScreenButton" parent="CanvasLayer/Control" unique_id=2007089747]
+position = Vector2(1033, 529)
+scale = Vector2(0.08229165, 0.08229165)
 texture_normal = ExtResource("10_84wu4")
 texture_pressed = ExtResource("8_vvauc")
-action = "up"
-script = ExtResource("11_g82eh")
-target = NodePath("../../../Player")
+action = "jump"
 
 [node name="Storm2" parent="." unique_id=1300026544 instance=ExtResource("12_58y3u")]
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 17.014074, 2.4932775, -0.33948827)
