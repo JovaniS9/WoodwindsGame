@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://b5vs824k54dp2" path="res://GrayboxSprites/A.png" id="6_ebg4i"]
 [ext_resource type="Script" uid="uid://cmieu0c4py65y" path="res://Scenes/progress_bar.gd" id="7_hshwm"]
 [ext_resource type="Texture2D" uid="uid://kk4m4kcmocp8" path="res://icon.svg" id="8_vvauc"]
+[ext_resource type="Texture2D" uid="uid://vs6jy5vogty8" path="res://GrayboxSprites/b.webp" id="10_84wu4"]
 [ext_resource type="Script" uid="uid://c4jojwkl7omsf" path="res://Scritps/DigUpDown.gd" id="11_hshwm"]
 [ext_resource type="PackedScene" uid="uid://c3yljdhv63oke" path="res://Prefabs/storm.tscn" id="12_58y3u"]
 
@@ -379,6 +380,8 @@ collision_mode = 1
 [node name="Player" parent="." unique_id=1582862928 instance=ExtResource("4_d0utm")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.061449192, 0.49998164, 0.00037956238)
 script = ExtResource("5_ebg4i")
+jump_velocity = 4.5
+jump_speed = 1.0
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1414909905]
 
@@ -422,13 +425,20 @@ action_down = &""
 metadata/_edit_use_anchors_ = true
 
 [node name="Dig" type="TouchScreenButton" parent="CanvasLayer/Control" unique_id=1004633375 node_paths=PackedStringArray("target")]
-position = Vector2(983, 484)
+position = Vector2(928.00006, 459)
 scale = Vector2(0.13999997, 0.13999997)
 texture_normal = ExtResource("6_ebg4i")
 texture_pressed = ExtResource("8_vvauc")
 action = "down"
 script = ExtResource("11_hshwm")
 target = NodePath("../../../Player")
+
+[node name="Jump" type="TouchScreenButton" parent="CanvasLayer/Control" unique_id=2007089747]
+position = Vector2(1033, 529)
+scale = Vector2(0.08229165, 0.08229165)
+texture_normal = ExtResource("10_84wu4")
+texture_pressed = ExtResource("8_vvauc")
+action = "jump"
 
 [node name="Storm2" parent="." unique_id=1300026544 instance=ExtResource("12_58y3u")]
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 17.014074, 2.4932775, -0.33948827)
