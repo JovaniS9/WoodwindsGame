@@ -1,3 +1,4 @@
+#dont need this, this script is part of the "movement" script in "Player"
 extends CharacterBody3D
 
 @export var SPEED: float = 5.0
