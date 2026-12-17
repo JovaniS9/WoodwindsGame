@@ -16,6 +16,7 @@
 [ext_resource type="Shader" uid="uid://r2jrt8ohjk0f" path="res://Scenes/Vignette.gdshader" id="13_hshwm"]
 [ext_resource type="Script" uid="uid://c7ccyuyxqjyi5" path="res://Scenes/color_rect.gd" id="14_hnojt"]
 [ext_resource type="PackedScene" uid="uid://dn6k2nkv5yssb" path="res://Prefabs/Enemy.tscn" id="15_kwsxj"]
+[ext_resource type="PackedScene" uid="uid://c3i7cbrbyi0ei" path="res://Prefabs/treestump.tscn" id="17_x2hah"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_d0utm"]
 sky_top_color = Color(0.46956939, 0.6451496, 0.79048204, 1)
@@ -507,3 +508,6 @@ transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 129.91534, 2.5, -0.11600113)
 
 [node name="Storm5" parent="." unique_id=1588870058 instance=ExtResource("12_58y3u")]
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 179.01262, 2.5, -0.11929512)
+
+[node name="treestump" parent="." unique_id=1561994120 instance=ExtResource("17_x2hah")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 7, -0.12405324, -0.23015213)

@@ -1,11 +1,10 @@
 [gd_scene format=3 uid="uid://i6kunp1e7r80"]
 
 [ext_resource type="Script" uid="uid://bmiad1ey00n7y" path="res://Prefabs/player.gd" id="1_y6xdh"]
+[ext_resource type="ArrayMesh" uid="uid://c85bb7kkvmacd" path="res://Assets/Plane.res" id="2_5wxv7"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_45b3x"]
 radius = 0.5073242
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_45b3x"]
 
 [node name="Player" type="CharacterBody3D" unique_id=2130955975]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
@@ -17,7 +16,8 @@ script = ExtResource("1_y6xdh")
 shape = SubResource("CapsuleShape3D_45b3x")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=855675713]
-mesh = SubResource("CapsuleMesh_45b3x")
+transform = Transform3D(-0.0016997289, 0, 0.99999857, 0, 1, 0, -0.99999857, 0, -0.0016997289, 0, 0.10931039, -0.0011743307)
+mesh = ExtResource("2_5wxv7")
 
 [node name="Camera_Controller" type="Node3D" parent="." unique_id=1950732538]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)

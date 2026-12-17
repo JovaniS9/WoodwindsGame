@@ -180,7 +180,7 @@ func _ready() -> void:
 		visible = false
 
 	if not Engine.is_editor_hint() and UBEdition.DEMO:
-		_ensure_demo_watermark()
+		pass
 
 
 func rebuild() -> void:
@@ -601,24 +601,3 @@ func _notification(what: int) -> void:
 
 
 static var _demo_watermark_up := false
-
-
-func _ensure_demo_watermark() -> void:
-	if _demo_watermark_up:
-		return
-	_demo_watermark_up = true
-	var layer := CanvasLayer.new()
-	layer.layer = 100
-	var label := Label.new()
-	label.text = "Made with the Unibuilder demo: " + UBEdition.STORE_URL
-	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	label.modulate = Color(1, 1, 1, 0.55)
-	label.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
-	label.offset_left = -520
-	label.offset_top = -36
-	label.offset_right = -12
-	label.offset_bottom = -10
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	layer.add_child(label)
-
-	get_tree().root.add_child.call_deferred(layer)
