@@ -101,7 +101,7 @@ shader_parameter/distortion = 0.00400000019
 shader_parameter/desaturate = 0.5
 shader_parameter/chroma_offset = 2.0
 
-[sub_resource type="ArrayMesh" id="ArrayMesh_hshwm"]
+[sub_resource type="ArrayMesh" id="ArrayMesh_x2hah"]
 lightmap_size_hint = Vector2i(170, 362)
 _surfaces = [{
 "aabb": AABB(-34.38068, 0, -1.0874147, 68.76136, 10.813998, 2.1748295),
@@ -472,11 +472,11 @@ script = ExtResource("14_hnojt")
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, -15.809509, -0.38363814, -0.41651872)
 
 [node name="Storm2" parent="." unique_id=1300026544 instance=ExtResource("12_58y3u")]
-transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 17.014074, 2.4932775, -0.33948827)
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 20.12388, 2.4932775, -0.33948827)
 
 [node name="UBCube2" type="MeshInstance3D" parent="." unique_id=1306237192]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.72601, -10.813998, -0.28290844)
-mesh = SubResource("ArrayMesh_hshwm")
+mesh = SubResource("ArrayMesh_x2hah")
 script = ExtResource("1_a7fjv")
 mesh_data = SubResource("Resource_s75ru")
 collision_mode = 1
@@ -498,7 +498,7 @@ mesh_data = SubResource("Resource_exivk")
 collision_mode = 1
 
 [node name="Storm" parent="." unique_id=760762919 instance=ExtResource("12_58y3u")]
-transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 45.95215, 2.5, -0.57829666)
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 59.471603, 2.5, -0.57829666)
 
 [node name="Storm3" parent="." unique_id=2073283870 instance=ExtResource("12_58y3u")]
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 94.93611, 2.5, -0.10639572)
