@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://c3yljdhv63oke" path="res://Prefabs/storm.tscn" id="12_58y3u"]
 [ext_resource type="Shader" uid="uid://r2jrt8ohjk0f" path="res://Scenes/Vignette.gdshader" id="13_hshwm"]
 [ext_resource type="Script" uid="uid://c7ccyuyxqjyi5" path="res://Scenes/color_rect.gd" id="14_hnojt"]
+[ext_resource type="PackedScene" uid="uid://dn6k2nkv5yssb" path="res://Prefabs/Enemy.tscn" id="15_kwsxj"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_d0utm"]
 sky_top_color = Color(0.46956939, 0.6451496, 0.79048204, 1)
@@ -466,6 +467,9 @@ rotation = 6.2831855
 mouse_filter = 2
 script = ExtResource("14_hnojt")
 
+[node name="Enemy" parent="CanvasLayer/Control" unique_id=1319271756 instance=ExtResource("15_kwsxj")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, -15.809509, -0.38363814, -0.41651872)
+
 [node name="Storm2" parent="." unique_id=1300026544 instance=ExtResource("12_58y3u")]
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 17.014074, 2.4932775, -0.33948827)
 
@@ -492,7 +496,7 @@ script = ExtResource("1_a7fjv")
 mesh_data = SubResource("Resource_exivk")
 collision_mode = 1
 
-[node name="Storm" parent="." unique_id=1319271756 instance=ExtResource("12_58y3u")]
+[node name="Storm" parent="." unique_id=760762919 instance=ExtResource("12_58y3u")]
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 45.95215, 2.5, -0.57829666)
 
 [node name="Storm3" parent="." unique_id=2073283870 instance=ExtResource("12_58y3u")]

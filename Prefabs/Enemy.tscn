@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://dn6k2nkv5yssb"]
+
+[ext_resource type="Script" uid="uid://kd5bp5w5gcny" path="res://Prefabs/enemy.gd" id="1_8k53p"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_45b3x"]
+transparency = 1
+albedo_color = Color(0.93495405, 0.24855357, 0.98302466, 0.40784314)
+
+[sub_resource type="BoxMesh" id="BoxMesh_45b3x"]
+material = SubResource("StandardMaterial3D_45b3x")
+size = Vector3(2.5498047, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_45b3x"]
+size = Vector3(2.5019531, 1, 1)
+
+[node name="Enemy" type="Area3D" unique_id=1319271756]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_8k53p")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1300615327]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.77490234, 0, 0)
+mesh = SubResource("BoxMesh_45b3x")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1110586110]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.75097656, 0, 0)
+shape = SubResource("BoxShape3D_45b3x")
+
+[node name="Timer" type="Timer" parent="." unique_id=442726915]
+wait_time = 1.5
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
