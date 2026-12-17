@@ -1,8 +1,6 @@
 extends Node
 
 const SPEED := 3.0;
-const max_y := -1;
-const min_y := 0.5;
 
 @export var target: Node3D;
 @export var angle_degrees := 15.0;
@@ -22,18 +20,13 @@ func toggle_position() -> void:
 		return;
 
 	var middle_y := (top_y + bottom_y) / 2.0;
-	var goal_y: float;
-
-	if target.global_position.y > middle_y:
-		goal_y = bottom_y;  
-	else:
-		goal_y = top_y;    
+	var going_down: bool = target.global_position.y > middle_y;
+	var goal_y := bottom_y if going_down else top_y;
 
 	var offset_y := goal_y - target.global_position.y;
 	var offset_x := absf(offset_y) * tan(deg_to_rad(angle_degrees));
 	var end_position := target.global_position + Vector3(offset_x, offset_y, 0.0);
 
-	var going_down := goal_y == bottom_y;
 	if going_down:
 		target.set("underground", true);
 
