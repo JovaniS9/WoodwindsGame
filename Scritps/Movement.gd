@@ -18,7 +18,7 @@ const SPEED := 5.0;
 func _process(delta: float) -> void:
 	if global_position.y >= 0.49:
 		var dir := Input.get_axis("left", "right");
-		global_position.x += dir * SPEED * delta
+		global_position.x += dir * SPEED * delta;
 	
 func _physics_process(delta: float) -> void:
 	
@@ -33,19 +33,19 @@ func _physics_process(delta: float) -> void:
 		return;
 	
 	if not is_on_floor():
-		velocity.y -= gravity * delta
+		velocity.y -= gravity * delta;
 
 	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = jump_velocity
+		velocity.y = jump_velocity;
 
-	var direction := Input.get_axis("left", "right")
+	var direction := Input.get_axis("left", "right");
 
 	if direction:
-		velocity.x = direction * jump_speed
+		velocity.x = direction * jump_speed;
 	else:
-		velocity.x = move_toward(velocity.x, 0, jump_speed)
+		velocity.x = move_toward(velocity.x, 0, jump_speed);
 
-	move_and_slide()
+	move_and_slide();
 	
 
 	
